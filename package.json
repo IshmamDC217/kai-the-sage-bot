@@ -1,5 +1,5 @@
 {
-  "name": "kai-forgerealm-bot",
+  "name": "kai-the-sage-bot",
   "version": "1.0.0",
   "description": "ForgeRealm's operations bot — Gmail, Sheets, print queue monitoring, and 3D printing news via Reddit",
   "type": "module",
