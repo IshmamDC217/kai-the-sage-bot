@@ -1,0 +1,23 @@
+{
+  "name": "kai-forgerealm-bot",
+  "version": "1.0.0",
+  "description": "ForgeRealm's operations bot — Gmail, Sheets, print queue monitoring, and 3D printing news via Reddit",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "mcp": "tsx src/mcp/server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "googleapis": "^171.4.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.2"
+  }
+}
