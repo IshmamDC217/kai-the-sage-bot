@@ -7,6 +7,9 @@ Kai is ForgeRealm's operations bot, running as a **native OpenClaw agent** along
 - Node.js 22+
 - OpenClaw installed globally: `npm install -g openclaw@latest`
 - OpenClaw gateway running: `openclaw gateway start`
+- [Atomic Bot](https://atomicbot.ai) installed for local Gemma 4 model serving
+- Gemma 4 26B MoE (Turbo Quant) downloaded via Atomic Bot — requires ~16 GB RAM
+  - For lower-RAM machines: Gemma 4 4B works with ~4 GB RAM
 
 ## MCP Server
 
@@ -25,7 +28,10 @@ Add Kai as a second agent in `~/.openclaw/openclaw.json`:
   "agents": {
     "kai": {
       "name": "Kai the Sage",
-      "model": { "primary": "anthropic/claude-sonnet-4-6" },
+      "model": {
+        "primary": "atomicbot/gemma-4-26b-moe-tq",
+        "fallback": "atomicbot/gemma-4-4b-tq"
+      },
       "discord": {
         "enabled": true,
         "channels": ["your-channel-id"]
@@ -54,6 +60,30 @@ Add Kai as a second agent in `~/.openclaw/openclaw.json`:
   }
 }
 ```
+
+## Local Model Setup (Gemma 4 via Atomic Bot)
+
+Kai runs entirely on local Gemma 4 models — no API keys or cloud costs required.
+
+### Quick Start
+
+1. Download and install [Atomic Bot](https://atomicbot.ai)
+2. Open Atomic Bot and download the **Gemma 4 26B MoE (Turbo Quant)** model
+   - If your machine has less than 16 GB RAM, use **Gemma 4 4B** instead
+3. Start the Atomic Bot local server (it exposes an OpenAI-compatible API)
+4. Start OpenClaw gateway: `openclaw gateway start`
+5. Kai will automatically connect to the local model
+
+### Model Selection Guide
+
+| Model | RAM Needed | Best For |
+|-------|-----------|----------|
+| Gemma 4 2B | ~2 GB | Mobile/Raspberry Pi, basic queries |
+| Gemma 4 4B | ~4 GB | Lightweight laptops, simple tool calls |
+| Gemma 4 26B MoE | ~16 GB | **Recommended** — best balance of speed and capability |
+| Gemma 4 31B Dense | ~20 GB | Maximum quality, needs beefy hardware |
+
+The 26B MoE model is recommended for Kai because it handles multi-tool workflows (Gmail + Sheets chaining, Reddit digests) well while staying responsive.
 
 ## Tandem with Pip
 
