@@ -1,5 +1,5 @@
 /**
- * Kai the Sage — ForgeRealm digest pipeline.
+ * Kai the Sage. ForgeRealm digest pipeline.
  *
  * Designed to run daily via Task Scheduler. Each run decides whether to
  * fire based on: weekly budget (3 max), scheduled days (Mon/Wed/Fri by
@@ -99,7 +99,7 @@ async function run() {
   if (!config.FORCE && state.weekRuns.count >= config.MAX_RUNS_PER_WEEK) {
     logger.info(
       { count: state.weekRuns.count, max: config.MAX_RUNS_PER_WEEK },
-      'Weekly run budget exhausted — skipping',
+      'Weekly run budget exhausted, skipping',
     );
     return;
   }
@@ -107,7 +107,7 @@ async function run() {
   if (!config.FORCE && state.lastRunIso) {
     const last = new Date(state.lastRunIso);
     if (isSameDay(last, now)) {
-      logger.info({ lastRunIso: state.lastRunIso }, 'Already ran today — skipping');
+      logger.info({ lastRunIso: state.lastRunIso }, 'Already ran today, skipping');
       return;
     }
   }
@@ -122,7 +122,7 @@ async function run() {
   );
 
   if (fresh.length < 5 && !config.FORCE) {
-    logger.warn('Fewer than 5 fresh posts — skipping run, will retry next cycle');
+    logger.warn('Fewer than 5 fresh posts, skipping run, will retry next cycle');
     return;
   }
 
@@ -132,7 +132,7 @@ async function run() {
   if (!config.FORCE && !scheduled && !hotTopic) {
     logger.info(
       { day: now.getDay(), scheduledDays: [...config.DIGEST_DAYS] },
-      'Not a scheduled day and no hot topic — skipping',
+      'Not a scheduled day and no hot topic, skipping',
     );
     return;
   }
@@ -151,8 +151,8 @@ async function run() {
   logger.info({ chars: digest.length }, 'Digest generated');
 
   const header = hotTopic
-    ? `**🚨 Kai's hot-topic alert — ${formatDate(now)}**\n\n`
-    : `**Kai's digest — ${formatDate(now)}**\n\n`;
+    ? `**🚨 Kai's hot-topic alert · ${formatDate(now)}**\n\n`
+    : `**Kai's digest · ${formatDate(now)}**\n\n`;
 
   logger.info('Posting to Discord');
   await postDigest(header + digest);

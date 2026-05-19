@@ -165,7 +165,7 @@ export function postsToText(posts: RedditPost[]): string {
   return posts
     .map((p, i) => {
       const lines = [
-        `[${i + 1}] r/${p.subreddit} — ${p.title}`,
+        `[${i + 1}] r/${p.subreddit}: ${p.title}`,
         `score: ${p.score} | comments: ${p.comments} | ${p.permalink}`,
       ];
       if (p.flair) lines.push(`flair: ${p.flair}`);

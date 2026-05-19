@@ -1,7 +1,7 @@
 /**
  * Discord webhook poster.
  *
- * Posts the digest to a channel via webhook — no bot client, no gateway,
+ * Posts the digest to a channel via webhook. No bot client, no gateway,
  * no slash commands. Fire and forget.
  */
 import { config } from '../config.js';
