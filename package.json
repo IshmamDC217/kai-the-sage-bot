@@ -1,19 +1,20 @@
 {
   "name": "kai-the-sage-bot",
-  "version": "1.0.0",
-  "description": "ForgeRealm's operations bot — Gmail, Sheets, print queue monitoring, and 3D printing news via Reddit",
+  "version": "3.0.0",
+  "description": "ForgeRealm's twice-weekly trends + tactics digest for small 3D printing business intel",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "tsx watch src/index.ts",
-    "mcp": "tsx src/mcp/server.ts"
+    "digest": "tsx src/index.ts",
+    "dev": "tsx src/index.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
-    "googleapis": "^171.4.0",
-    "zod": "^3.24.0"
+    "@google/genai": "^2.4.0",
+    "dotenv": "^16.4.7",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.0",
